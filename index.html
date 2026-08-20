@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra VIP Stop Car</title>
+    <style>
+        /* Transição suave de cores para o modo noturno */
+        body { 
+            font-family: sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            margin: 0; 
+            background-color: #f4f4f4; 
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+
+        header { 
+            background: #1a1a1a; 
+            color: #d4af37; 
+            padding: 30px 20px; 
+            text-align: center; 
+            position: relative;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Botão de Configurações */
+        .btn-config {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #d4af37;
+            transition: color 0.3s ease;
+        }
+
+        /* Menu de Configurações */
+        .menu-config {
+            display: none;
+            position: absolute;
+            top: 55px;
+            right: 15px;
+            background: #ffffff;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .menu-config.ativo { display: block; }
+
+        .opcao-noturna {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Switch elegante */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 22px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #25d366; }
+        input:checked + .slider:before { transform: translateX(18px); }
+
+        section { padding: 20px; background: white; margin-bottom: 10px; transition: background 0.3s ease; }
+        h2 { color: #d4af37; border-bottom: 2px solid #d4af37; display: inline-block; }
+        
+        .card { 
+            background: #fff; 
+            padding: 15px; 
+            border-radius: 8px; 
+            border: 1px solid #ddd; 
+            margin-bottom: 15px; 
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* Botões com efeito de afundar */
+        .btn-whats { 
+            background: #25d366; 
+            color: white; 
+            padding: 12px; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            display: block; 
+            text-align: center; 
+            font-weight: bold; 
+            margin-top: 10px; 
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.3s ease;
+        }
+
+        .btn-whats:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn-group { display: flex; gap: 10px; }
+        .btn-group a { flex: 1; }
+
+        .obs-box { 
+            background: #fff3cd; 
+            padding: 15px; 
+            border-left: 5px solid #ffc107; 
+            border-radius: 5px; 
+            font-size: 0.9em; 
+            transition: background 0.3s ease;
+        }
+
+        /* ESTILOS DO MODO NOTURNO (Inversão de Cores) */
+        body.modo-escuro {
+            background-color: #121212;
+            color: #f4f4f4;
+        }
+
+        body.modo-escuro header {
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        body.modo-escuro .btn-config {
+            color: #1a1a1a;
+        }
+
+        body.modo-escuro .menu-config {
+            background: #2a2a2a;
+            color: #ffffff;
+            border-color: #444;
+        }
+
+        body.modo-escuro section {
+            background: #1e1e1e;
+        }
+
+        body.modo-escuro .card {
+            background: #2a2a2a;
+            border-color: #333;
+            color: #ffffff;
+        }
+
+        body.modo-escuro .obs-box {
+            background: #332b00;
+            color: #ffffff;
+        }
+
+        body.modo-escuro .btn-contato {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="btn-config" onclick="alternarMenuConfig()" aria-label="Configurações">⚙️</button>
+        
+        <div class="menu-config" id="menuConfig">
+            <div class="opcao-noturna">
+                <span>Modo Noturno</span>
+                <label class="switch">
+                    <input type="checkbox" id="checkNoturno" onchange="alternarModoNoturno()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <h1>Ultra VIP Stop Car</h1>
+        <p>Seu carro limpo, brilhando e protegido.</p>
+    </header>
+
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <p>Na Ultra VIP Stop Car, cuidamos do seu veículo na sua residência. Praticidade, qualidade e atendimento de confiança.</p>
+    </section>
+
+    <section id="servicos">
+        <h2>Nossos Serviços</h2>
+        
+        <!-- Limpeza Simples -->
+        <div class="card">
+            <h3>Limpeza Simples</h3>
+            <p>Limpeza externa com shampoo, secagem e pretinho nos pneus.</p>
+            <a href="https://wa.me/5531993944306?text=Olá, quero agendar uma Limpeza Simples (R$ 25,00)." class="btn-whats" target="_blank" rel="noopener noreferrer">Agendar - R$ 25,00</a>
+        </div>
+
+        <!-- Geral Sem Cera -->
+        <div class="card">
+            <h3>Geral Sem Cera</h3>
+            <p>Limpeza externa com shampoo, secagem, pretinho nos pneus, aspiração interna e limpeza de painéis e vidros.</p>
+            <div class="btn-group">
+                <a href="https://wa.me/5531993944306?text=Olá, quero agendar uma Geral Sem Cera para Carro Pequeno (R$ 50,00)." class="btn-whats" target="_blank" rel="noopener noreferrer">Peq - R$ 50</a>
+                <a href="https://wa.me/5531993944306?text=Olá, quero agendar uma Geral Sem Cera para Carro Grande (R$ 65,00)." class="btn-whats" target="_blank" rel="noopener noreferrer">Gde - R$ 65</a>
+            </div>
+        </div>
+
+        <!-- Geral Com Cera -->
+        <div class="card">
+            <h3>Geral Com Cera</h3>
+            <p>Limpeza externa com shampoo, secagem, pretinho nos pneus, aspiração interna, limpeza de painéis e vidros + <strong>Cera para proteção e brilho</strong>.</p>
+            <div class="btn-group">
+                <a href="https://wa.me/5531993944306?text=Olá, quero agendar uma Geral Com Cera para Carro Pequeno (R$ 70,00)." class="btn-whats" target="_blank" rel="noopener noreferrer">Peq - R$ 70</a>
+                <a href="https://wa.me/5531993944306?text=Olá, quero agendar uma Geral Com Cera para Carro Grande (R$ 90,00)." class="btn-whats" target="_blank" rel="noopener noreferrer">Gde - R$ 90</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="obs">
+        <div class="obs-box">
+            <p><strong>⚠️ Observação:</strong> Para higienização na sua residência, favor disponibilizar água e energia elétrica. Consultar taxa de deslocamento.</p>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+        <p>📞 (31) 99394-4306</p>
+        <a href="https://wa.me/5531993944306?text=Olá! Gostaria de falar com a Ultra VIP Stop Car sobre agendamento." class="btn-whats btn-contato" style="background:#1a1a1a;" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+    </section>
+
+    <script>
+        function alternarMenuConfig() {
+            const menu = document.getElementById('menuConfig');
+            menu.classList.toggle('ativo');
+        }
+
+        function alternarModoNoturno() {
+            document.body.classList.toggle('modo-escuro');
+        }
+    </script>
+
+</body>
+</html>
